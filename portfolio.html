@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -32,9 +31,39 @@ nav a:hover,nav a[aria-current="page"]{color:var(--gold)}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
 h1{font-size:clamp(46px,7vw,90px);letter-spacing:-.055em;line-height:1;margin:14px 0 18px;font-weight:900}
 .intro p,.cta p{color:var(--muted);line-height:1.75;max-width:650px}
-.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-bottom:80px}
-.photo{padding:0;border:0;display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:#16191b;cursor:zoom-in}
-.photo img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .4s ease}
+
+/* Responsive mixed-orientation photography gallery */
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-flow:dense;
+  align-items:start;
+  gap:14px;
+  padding-bottom:80px;
+}
+
+.photo{
+  padding:0;
+  border:0;
+  display:block;
+  width:100%;
+  overflow:hidden;
+  background:#16191b;
+  cursor:zoom-in;
+}
+
+.photo img{
+  display:block;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  transition:transform .4s ease;
+}
+
+.photo.landscape{
+  grid-column:span 2;
+}
+
 .photo:hover img{transform:scale(1.04)}
 .photo:focus-visible,.btn:focus-visible,.close:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
 .cta{border-top:1px solid var(--line);padding:70px 0 90px;text-align:center}
@@ -48,8 +77,25 @@ footer a{color:var(--gold)}
 .lightbox.open{display:flex}
 .lightbox img{display:block;max-width:100%;max-height:calc(100dvh - 95px);object-fit:contain}
 .close{position:absolute;right:18px;top:12px;border:0;background:transparent;color:white;font-size:42px;cursor:pointer}
-@media(max-width:800px){header{padding:20px}.logo{font-size:14px}nav{gap:12px}nav a{font-size:10px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.intro{padding-top:65px}}
-@media(max-width:550px){header{flex-wrap:wrap}nav{width:100%;justify-content:space-between}.gallery{grid-template-columns:1fr}footer{flex-direction:column}}
+
+@media(max-width:800px){
+  header{padding:20px}
+  .logo{font-size:14px}
+  nav{gap:12px}
+  nav a{font-size:10px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .photo.landscape{grid-column:span 2}
+  .intro{padding-top:65px}
+}
+
+@media(max-width:550px){
+  header{flex-wrap:wrap}
+  nav{width:100%;justify-content:space-between}
+  .gallery{grid-template-columns:1fr}
+  .photo.landscape{grid-column:span 1}
+  footer{flex-direction:column}
+}
+
 @media(prefers-reduced-motion:reduce){.photo img{transition:none}}
 </style>
 </head>
@@ -57,27 +103,65 @@ footer a{color:var(--gold)}
 <header><a class="logo" href="index.html">PRIME <span class="accent">VISUALS</span></a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="portfolio.html" aria-current="page">Portfolio</a><a href="index.html#packages">Packages</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></header>
 <main>
 <section class="intro container"><div class="eyebrow">Selected automotive work</div><h1>THE <span class="accent">PORTFOLIO.</span></h1><p>From timeless classics to modern performance cars. A collection of automotive photography and moments behind the lens.</p></section>
+
 <section class="container gallery" aria-label="Automotive photography gallery">
+
       <button class="photo" type="button" aria-label="Enlarge Nissan Silvia S15 rolling shot"><img src="DSC05671.jpg" alt="Nissan Silvia S15 rolling shot" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Classic Porsche 911"><img src="porsche.jpg" alt="Classic Porsche 911" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Ferrari F12berlinetta"><img src="DSC09868-2.jpg" alt="Ferrari F12berlinetta" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Bentley Continental GT"><img src="bentley.jpg" alt="Bentley Continental GT" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Mazda MX-5 NB"><img src="DSC04512.jpg" alt="Mazda MX-5 NB" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Automotive wheel detail"><img src="DSC04550.jpg" alt="Automotive wheel detail" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Prime Visuals automotive photograph"><img src="DSC03138.jpg" alt="Prime Visuals automotive photograph" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Prime Visuals automotive photograph"><img src="DSC04168.jpg" alt="Prime Visuals automotive photograph" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Prime Visuals automotive photograph"><img src="DSC04264.jpg" alt="Prime Visuals automotive photograph" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Prime Visuals automotive photograph"><img src="DSC04572.jpg" alt="Prime Visuals automotive photograph" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Prime Visuals automotive photograph"><img src="DSC04630.jpg" alt="Prime Visuals automotive photograph" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Prime Visuals automotive photograph"><img src="DSC04645.jpg" alt="Prime Visuals automotive photograph" loading="lazy"></button>
+
       <button class="photo" type="button" aria-label="Enlarge Prime Visuals automotive photograph"><img src="DSC04883.jpg" alt="Prime Visuals automotive photograph" loading="lazy"></button>
+
 </section>
+
 <section class="cta"><div class="container"><div class="eyebrow">Work with Prime Visuals</div><h2>YOUR CAR. <span class="accent">NEXT FRAME.</span></h2><p>Looking for automotive photography in Christchurch? Let's plan your shoot.</p><a class="btn" href="index.html#contact">Book a shoot</a></div></section>
 </main>
+
 <footer><span>© <span id="year"></span> PRIME VISUALS · CHRISTCHURCH, NEW ZEALAND</span><span><a href="https://www.instagram.com/_prime.visuals/" target="_blank" rel="noopener noreferrer">Instagram</a> · Automotive photography & cinematic media</span></footer>
+
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" aria-hidden="true"><button class="close" type="button" aria-label="Close photo viewer">&times;</button><img id="lightbox-img" alt=""></div>
+
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
+
+/* Automatically detect horizontal and vertical photographs */
+document.querySelectorAll('.photo img').forEach(img=>{
+  function detectOrientation(){
+    if(!img.naturalWidth || !img.naturalHeight)return;
+    img.closest('.photo').classList.toggle(
+      'landscape',
+      img.naturalWidth > img.naturalHeight
+    );
+  }
+
+  if(img.complete){
+    detectOrientation();
+  }
+
+  img.addEventListener('load',detectOrientation);
+});
+
+/* Existing photo lightbox */
 const lightbox=document.getElementById('lightbox');
 const lightboxImg=document.getElementById('lightbox-img');
 const closeButton=lightbox.querySelector('.close');
