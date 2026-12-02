@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prime-visuals-website.prime-visuals30.workers.dev/sitemap.xml
